@@ -1,0 +1,61 @@
+{{define "title"}}Тренажери · Math Madness{{end}}
+{{define "content"}}
+<section class="page-head">
+    <h1>Тренажери</h1>
+    <p class="lead">Короткі вправи для уваги та усного рахунку. Працюють просто в браузері.</p>
+</section>
+
+<section class="section narrow">
+    <div class="tabs" role="tablist" aria-label="Тренажери">
+        <button type="button" role="tab" class="chip is-on" id="tab-schulte" aria-selected="true" aria-controls="panel-schulte">Таблиця Шульте</button>
+        <button type="button" role="tab" class="chip" id="tab-mixer" aria-selected="false" aria-controls="panel-mixer">Міксер прикладів</button>
+    </div>
+
+    <div id="panel-schulte" role="tabpanel" aria-labelledby="tab-schulte">
+        <p>Знаходьте числа по порядку від 1 і далі якомога швидше. Погляд тримайте в центрі таблиці.</p>
+        <div class="trainer-controls">
+            <label>Розмір
+                <select id="schulte-size">
+                    <option value="3">3 × 3</option>
+                    <option value="4">4 × 4</option>
+                    <option value="5" selected>5 × 5</option>
+                    <option value="6">6 × 6</option>
+                    <option value="7">7 × 7</option>
+                </select>
+            </label>
+            <button type="button" class="btn btn-small" id="schulte-start">Нова таблиця</button>
+            <p class="trainer-stat">Час: <strong id="schulte-time">0.0</strong> с</p>
+            <p class="trainer-stat">Шукаємо: <strong id="schulte-next">1</strong></p>
+            <p class="trainer-stat">Рекорд: <strong id="schulte-best">—</strong></p>
+        </div>
+        <div id="schulte-grid" class="schulte" aria-live="polite"></div>
+    </div>
+
+    <div id="panel-mixer" role="tabpanel" aria-labelledby="tab-mixer" hidden>
+        <p>10 прикладів на усний рахунок із випадково змішаними діями. Відповідайте, поки йде таймер.</p>
+        <div class="trainer-controls">
+            <label>Складність
+                <select id="mixer-level">
+                    <option value="1">Легко</option>
+                    <option value="2" selected>Середньо</option>
+                    <option value="3">Складно</option>
+                </select>
+            </label>
+            <button type="button" class="btn btn-small" id="mixer-start">Почати</button>
+            <p class="trainer-stat">Час: <strong id="mixer-time">0.0</strong> с</p>
+            <p class="trainer-stat">Правильно: <strong id="mixer-score">0</strong></p>
+        </div>
+        <div id="mixer-card" class="mixer" hidden>
+            <p class="mixer-q" id="mixer-question"></p>
+            <div class="mixer-answer">
+                <input type="number" id="mixer-input" inputmode="numeric" aria-label="Ваша відповідь">
+                <button type="button" class="btn btn-small" id="mixer-submit">Відповісти</button>
+            </div>
+            <p class="muted" id="mixer-progress"></p>
+        </div>
+        <p id="mixer-result" class="mixer-result" aria-live="polite"></p>
+    </div>
+</section>
+{{end}}
+
+{{define "scripts"}}<script src="/static/js/trainers.js" defer></script>{{end}}

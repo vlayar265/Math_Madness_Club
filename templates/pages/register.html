@@ -1,0 +1,103 @@
+{{define "title"}}Запис на заняття · Math Madness{{end}}
+
+{{define "childBlock"}}
+<fieldset class="child" data-child>
+    <legend>Дитина <span data-child-num>{{.Num}}</span></legend>
+    <div class="grid-2">
+        <label>Ім’я *
+            <input type="text" name="child_first_name_{{.Idx}}" value="{{.Form.First}}" maxlength="80" required autocomplete="off">
+        </label>
+        <label>Прізвище *
+            <input type="text" name="child_last_name_{{.Idx}}" value="{{.Form.Last}}" maxlength="80" required autocomplete="off">
+        </label>
+        <label>Вік *
+            <input type="number" name="child_age_{{.Idx}}" value="{{.Form.Age}}" min="3" max="25" required>
+        </label>
+        <label>Клас
+            <input type="text" name="child_grade_{{.Idx}}" value="{{.Form.Grade}}" maxlength="20" placeholder="Наприклад: 4">
+        </label>
+    </div>
+    <label>Школа
+        <input type="text" name="child_school_{{.Idx}}" value="{{.Form.School}}" maxlength="120">
+    </label>
+
+    <div class="class-pick">
+        <p class="label-like">Заняття</p>
+        {{range .Classes}}
+        <label class="check {{dirColor .Direction}}{{if .Full}} is-full{{end}}">
+            <input type="checkbox" name="child_classes_{{$.Idx}}" value="{{.ID}}"{{if $.Has .ID}} checked{{end}}{{if .Full}} disabled{{end}}>
+            <span><strong>{{.Title}}</strong>
+                <small>{{weekday .Weekday}}, {{.StartTime}}–{{.EndTime}} · {{.Grade}} · {{.Teacher}} · {{place .Format}}{{if .Full}} · місць немає{{end}}</small>
+            </span>
+        </label>
+        {{else}}
+        <p class="muted">Занять для запису поки немає. Заходьте пізніше.</p>
+        {{end}}
+    </div>
+    <button type="button" class="link-button remove-child" data-remove-child>Прибрати цю дитину</button>
+</fieldset>
+{{end}}
+
+{{define "content"}}
+<section class="page-head">
+    <h1>Запис на заняття</h1>
+    <p class="lead">Розкажіть про себе та дитину й оберіть заняття. Ми підтвердимо запис телефоном або email.</p>
+</section>
+
+<section class="section narrow">
+    {{if .Problems}}
+    <div class="alert" role="alert">
+        <p><strong>Перевірте форму:</strong></p>
+        <ul>{{range .Problems}}<li>{{.}}</li>{{end}}</ul>
+    </div>
+    {{end}}
+
+    <form method="post" action="/register" class="form" data-register-form>
+        <h2 class="h3">Контакти батьків</h2>
+        <div class="grid-2">
+            <label>Ім’я *
+                <input type="text" name="parent_first_name" value="{{.Form.ParentFirst}}" maxlength="80" required autocomplete="given-name">
+            </label>
+            <label>Прізвище *
+                <input type="text" name="parent_last_name" value="{{.Form.ParentLast}}" maxlength="80" required autocomplete="family-name">
+            </label>
+            <label>Email *
+                <input type="email" name="parent_email" value="{{.Form.Email}}" maxlength="120" required autocomplete="email">
+            </label>
+            <label>Телефон *
+                <input type="tel" name="parent_phone" value="{{.Form.Phone}}" maxlength="20" required autocomplete="tel" placeholder="+380 67 123 45 67">
+            </label>
+        </div>
+
+        <h2 class="h3">Діти</h2>
+        <div data-children>
+            {{range $i, $c := .Form.Children}}
+            {{template "childBlock" (childCtx $i $c $.Classes)}}
+            {{end}}
+        </div>
+        <input type="hidden" name="child_count" value="{{len .Form.Children}}" data-child-count>
+        <button type="button" class="btn btn-ghost btn-small" data-add-child>Додати ще одну дитину</button>
+
+        <label class="full">Коментар
+            <textarea name="comment" rows="3" maxlength="1000" placeholder="Досвід дитини, побажання щодо часу, питання до нас">{{.Form.Comment}}</textarea>
+        </label>
+
+        <!-- honeypot: hidden from people, bots fill it -->
+        <div class="hp" aria-hidden="true">
+            <label>Не заповнюйте це поле <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <label class="check consent">
+            <input type="checkbox" name="consent" required{{if .Form.Consent}} checked{{end}}>
+            <span>Погоджуюсь на обробку персональних даних мене та дитини для запису в клуб. <a href="/privacy" target="_blank" rel="noopener">Як ми їх захищаємо</a></span>
+        </label>
+
+        <button type="submit" class="btn">Надіслати заявку</button>
+        <p class="muted">Поля, позначені *, обов’язкові.</p>
+    </form>
+
+    <template id="child-template">{{template "childBlock" (childCtx -1 (blankChild) .Classes)}}</template>
+</section>
+{{end}}
+
+{{define "scripts"}}<script src="/static/js/register.js" defer></script>{{end}}

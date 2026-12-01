@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" role="img" aria-label="Червоний квадратик">
+  <polygon points="54,50 70,16 86,50" fill="#0A9A48"/>
+  <polygon points="88,50 104,16 120,50" fill="#0A9A48"/>
+  <polygon points="122,50 138,16 154,50" fill="#0A9A48"/>
+  <polygon points="170,64 204,78 170,92" fill="#0A9A48"/>
+  <polygon points="170,100 204,114 170,128" fill="#0A9A48"/>
+  <polygon points="170,136 204,150 170,164" fill="#0A9A48"/>
+  <polygon points="150,180 214,222 150,222" fill="#F7B500"/>
+  <rect x="30" y="50" width="140" height="140" fill="#EF3340"/>
+  <path d="M56 100 Q70 80 84 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M116 100 Q130 80 144 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="46" cy="124" r="9" fill="#F7B500"/>
+  <circle cx="154" cy="124" r="9" fill="#F7B500"/>
+  <path d="M84 126 H116 A16 16 0 0 1 84 126 Z" fill="#fff"/>
+  <path d="M52 190 A14 14 0 0 1 80 190 Z" fill="#F7B500"/>
+  <path d="M120 190 A14 14 0 0 1 148 190 Z" fill="#F7B500"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" role="img" aria-label="Жовтий круглик">
+  <path d="M34 130 C10 120 8 90 24 66" fill="none" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="24,52 12,76 36,72" fill="#0A9A48"/>
+  <polygon points="52,52 56,16 88,44" fill="#EF3340"/>
+  <polygon points="148,52 144,16 112,44" fill="#EF3340"/>
+  <circle cx="100" cy="115" r="72" fill="#F7B500"/>
+  <circle cx="76" cy="104" r="12" fill="#fff"/>
+  <path d="M76 92 A12 12 0 0 0 76 116 Z" fill="#2B2B2B"/>
+  <circle cx="124" cy="104" r="12" fill="#fff"/>
+  <path d="M124 92 A12 12 0 0 0 124 116 Z" fill="#2B2B2B"/>
+  <circle cx="58" cy="132" r="10" fill="#F8A5A5"/>
+  <circle cx="142" cy="132" r="10" fill="#F8A5A5"/>
+  <path d="M86 134 Q100 150 114 134" fill="none" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M97 142 Q100 156 106 142 Z" fill="#EF3340"/>
+  <path d="M70 184 A16 16 0 0 1 102 184 Z" fill="#0A9A48"/>
+  <path d="M110 184 A16 16 0 0 1 142 184 Z" fill="#0A9A48"/>
+</svg>

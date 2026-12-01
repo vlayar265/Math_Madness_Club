@@ -1,0 +1,48 @@
+{{define "title"}}Розклад · Math Madness{{end}}
+{{define "content"}}
+<section class="page-head">
+    <h1>Розклад занять</h1>
+    <p class="lead">Офлайн на вул. Наукова, 7Г у Львові або онлайн. Оберіть тип заняття та запишіться.</p>
+</section>
+
+<section class="section">
+    <div class="filters" role="group" aria-label="Фільтри розкладу" data-filters>
+        <button type="button" class="chip is-on" data-filter-dir="all">Усі заняття</button>
+        <button type="button" class="chip" data-filter-dir="math">Математика</button>
+        <button type="button" class="chip" data-filter-dir="programming">Програмування</button>
+        <button type="button" class="chip" data-filter-dir="science">Наука</button>
+        <button type="button" class="chip" data-filter-dir="reading">Читання</button>
+    </div>
+
+    {{if .Classes}}
+    <ul class="class-list" data-class-list>
+        {{range .Classes}}
+        <li class="class-row {{dirColor .Direction}}" data-dir="{{.Direction}}">
+            <div class="class-when">
+                <strong>{{weekday .Weekday}}</strong>
+                <span>{{.StartTime}}–{{.EndTime}}</span>
+            </div>
+            <div class="class-what">
+                <h3>{{.Title}}</h3>
+                <p>{{dirLabel .Direction}} · {{.Grade}}</p>
+                <p>Викладач: {{.Teacher}}</p>
+                <p>{{place .Format}}</p>
+                {{if .Description}}<p class="muted">{{.Description}}</p>{{end}}
+            </div>
+            <div class="class-action">
+                {{if .Full}}
+                    <span class="badge">Місць немає</span>
+                {{else}}
+                    {{if gt .Left 0}}<span class="muted">Лишилось місць: {{.Left}}</span>{{end}}
+                    <a class="btn btn-small" href="/register?class={{.ID}}">Записатися</a>
+                {{end}}
+            </div>
+        </li>
+        {{end}}
+    </ul>
+    <p class="empty" data-empty hidden>Занять цього типу поки немає.</p>
+    {{else}}
+    <p class="empty">Розклад ще порожній. Заходьте пізніше, ми скоро додамо заняття.</p>
+    {{end}}
+</section>
+{{end}}

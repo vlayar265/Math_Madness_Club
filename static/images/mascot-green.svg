@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 230" role="img" aria-label="Зелений динозаврик">
+  <path d="M60 196 C30 200 14 180 22 164 C30 150 50 154 48 168 C47 178 36 176 36 170" fill="none" stroke="#2B2B2B" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="52,86 40,60 72,70" fill="#EF3340"/>
+  <polygon points="84,56 80,26 108,46" fill="#EF3340"/>
+  <polygon points="120,40 122,12 146,36" fill="#EF3340"/>
+  <path d="M40 196 C40 100 90 36 160 36 H200 V196 Z" fill="#0A9A48"/>
+  <path d="M112 196 C112 150 140 132 200 132 V196 Z" fill="#F7B500"/>
+  <circle cx="204" cy="60" r="18" fill="#FBD5D5"/>
+  <circle cx="92" cy="104" r="12" fill="#fff"/>
+  <path d="M92 92 A12 12 0 0 0 92 116 Z" fill="#2B2B2B"/>
+  <circle cx="76" cy="132" r="9" fill="#F8A5A5"/>
+  <path d="M104 136 Q120 152 138 136" fill="none" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M96 196 A15 15 0 0 1 126 196 Z" fill="#EF3340"/>
+  <path d="M150 196 A15 15 0 0 1 180 196 Z" fill="#EF3340"/>
+</svg>

@@ -1,0 +1,9 @@
+{{define "title"}}{{.Item.Title}} · Math Madness{{end}}
+{{define "content"}}
+<article class="section narrow prose-block">
+    <p><a class="text-link" href="/news">Усі оголошення</a></p>
+    <time datetime="{{.Item.PublishedAt}}">{{ukDate .Item.PublishedAt}}</time>
+    <h1 class="h2">{{.Item.Title}}</h1>
+    {{range paragraphs .Item.Body}}<p>{{.}}</p>{{end}}
+</article>
+{{end}}

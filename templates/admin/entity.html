@@ -1,0 +1,70 @@
+{{define "title"}}{{.Entity.Title}}{{end}}
+{{define "content"}}
+<h1 class="h2">{{.Entity.Title}}</h1>
+{{if .Saved}}<p class="notice">Збережено.</p>{{end}}
+{{if .Problems}}
+<div class="alert" role="alert"><ul>{{range .Problems}}<li>{{.}}</li>{{end}}</ul></div>
+{{end}}
+
+<div class="admin-split">
+    <section>
+        <h2 class="h3">{{if .EditID}}Редагувати{{else}}Додати {{.Entity.Singular}}{{end}}</h2>
+        <form method="post" action="/admin/e/{{.Entity.Slug}}" class="form">
+            <input type="hidden" name="csrf" value="{{.CSRF}}">
+            <input type="hidden" name="id" value="{{.EditID}}">
+            {{range .Entity.Fields}}
+            {{$val := index $.Vals .Name}}
+            {{if eq .Type "textarea"}}
+                <label>{{.Label}}{{if .Required}} *{{end}}
+                    <textarea name="{{.Name}}" rows="5">{{$val}}</textarea>
+                </label>
+            {{else if eq .Type "select"}}
+                <label>{{.Label}}
+                    <select name="{{.Name}}">
+                        {{range .Options}}<option value="{{.Value}}"{{if eq .Value $val}} selected{{end}}>{{.Label}}</option>{{end}}
+                    </select>
+                </label>
+            {{else if eq .Type "checkbox"}}
+                <label class="check"><input type="checkbox" name="{{.Name}}"{{if eq $val "1"}} checked{{end}}><span>{{.Label}}</span></label>
+            {{else}}
+                <label>{{.Label}}{{if .Required}} *{{end}}
+                    <input type="{{.Type}}" name="{{.Name}}" value="{{$val}}"{{if eq .Type "number"}} min="0"{{end}}>
+                </label>
+            {{end}}
+            {{if .Help}}<p class="muted help">{{.Help}}</p>{{end}}
+            {{end}}
+            <div class="actions">
+                <button type="submit" class="btn">Зберегти</button>
+                {{if .EditID}}<a class="btn btn-ghost" href="/admin/e/{{.Entity.Slug}}">Скасувати</a>{{end}}
+            </div>
+        </form>
+    </section>
+
+    <section>
+        <h2 class="h3">Усі записи ({{len .Rows}})</h2>
+        {{if .Rows}}
+        <div class="table-wrap">
+        <table class="table">
+            <thead><tr>{{range .ListFields}}<th>{{.Label}}</th>{{end}}<th></th></tr></thead>
+            <tbody>
+            {{range .Rows}}
+            <tr>
+                {{range .Cells}}<td>{{.}}</td>{{end}}
+                <td class="row-actions">
+                    <a class="link-button" href="/admin/e/{{$.Entity.Slug}}?edit={{.ID}}">Редагувати</a>
+                    <form method="post" action="/admin/e/{{$.Entity.Slug}}/{{.ID}}/delete" class="inline-form" data-confirm="Видалити цей запис?">
+                        <input type="hidden" name="csrf" value="{{$.CSRF}}">
+                        <button type="submit" class="link-button danger">Видалити</button>
+                    </form>
+                </td>
+            </tr>
+            {{end}}
+            </tbody>
+        </table>
+        </div>
+        {{else}}
+        <p class="empty">Поки порожньо. Додайте перший запис у формі.</p>
+        {{end}}
+    </section>
+</div>
+{{end}}

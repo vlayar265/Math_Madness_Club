@@ -1,0 +1,15 @@
+{{define "title"}}Оголошення · Math Madness{{end}}
+{{define "content"}}
+<section class="page-head"><h1>Оголошення клубу</h1></section>
+<section class="section narrow">
+    {{range .News}}
+    <article class="news-card">
+        <time datetime="{{.PublishedAt}}">{{ukDate .PublishedAt}}</time>
+        <h2 class="h3"><a href="/news/{{.ID}}">{{.Title}}</a></h2>
+        <p>{{excerpt .Body 220}}</p>
+    </article>
+    {{else}}
+    <p class="empty">Оголошень поки немає.</p>
+    {{end}}
+</section>
+{{end}}

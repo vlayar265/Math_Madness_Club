@@ -1,0 +1,13 @@
+# local database & runtime files
+*.db
+*.db-wal
+*.db-shm
+/data/
+
+# build output
+/app
+/server
+*.exe
+
+# secrets
+.env

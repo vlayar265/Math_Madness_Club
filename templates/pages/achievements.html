@@ -1,0 +1,23 @@
+{{define "title"}}Досягнення · Math Madness{{end}}
+{{define "content"}}
+<section class="page-head">
+    <h1>Нагороди та досягнення</h1>
+    <p class="lead">Перемоги наших учнів на конкурсах і турнірах.</p>
+</section>
+<section class="section">
+    {{if .Items}}
+    <div class="people-grid">
+        {{range .Items}}
+        <article class="person award">
+            {{if .Year}}<p class="award-year">{{.Year}}</p>{{end}}
+            <h3>{{.Title}}</h3>
+            {{if .Person}}<p class="person-role">{{.Person}}</p>{{end}}
+            {{if .Description}}<p>{{.Description}}</p>{{end}}
+        </article>
+        {{end}}
+    </div>
+    {{else}}
+    <p class="empty">Тут з’являтимуться наші перемоги. Скоро додамо перші.</p>
+    {{end}}
+</section>
+{{end}}

@@ -1,0 +1,46 @@
+{{define "title"}}Заявки{{end}}
+{{define "content"}}
+<h1 class="h2">Заявки</h1>
+{{if .Deleted}}<p class="notice">Заявку видалено.</p>{{end}}
+
+<div class="stat-row">
+    <div class="stat"><strong>{{.Stats.Registrations}}</strong><span>заявок</span></div>
+    <div class="stat"><strong>{{.Stats.Children}}</strong><span>дітей</span></div>
+    <div class="stat"><strong>{{.Stats.Classes}}</strong><span>активних занять</span></div>
+    <div class="stat"><strong>{{.Stats.News}}</strong><span>оголошень</span></div>
+</div>
+
+<p><a class="btn btn-small" href="/admin/registrations.csv">Завантажити CSV</a></p>
+
+{{if .Regs}}
+<div class="table-wrap">
+<table class="table">
+    <thead><tr><th>Дата</th><th>Батьки</th><th>Контакти</th><th>Діти та заняття</th><th></th></tr></thead>
+    <tbody>
+    {{range .Regs}}
+    <tr>
+        <td>{{.CreatedAt}}</td>
+        <td>{{.ParentFirst}} {{.ParentLast}}{{if .Comment}}<br><small class="muted">{{.Comment}}</small>{{end}}</td>
+        <td><a href="mailto:{{.Email}}">{{.Email}}</a><br>{{.Phone}}</td>
+        <td>
+            {{range .Children}}
+            <div class="child-line"><strong>{{.FirstName}} {{.LastName}}</strong>, {{.Age}} р.{{if .School}} · {{.School}}{{end}}{{if .Grade}} · {{.Grade}} клас{{end}}
+                {{if .Classes}}<br><small>{{range $i, $c := .Classes}}{{if $i}}, {{end}}{{$c}}{{end}}</small>{{end}}
+            </div>
+            {{end}}
+        </td>
+        <td>
+            <form method="post" action="/admin/registrations/{{.ID}}/delete" class="inline-form" data-confirm="Видалити цю заявку назавжди?">
+                <input type="hidden" name="csrf" value="{{$.CSRF}}">
+                <button type="submit" class="link-button danger">Видалити</button>
+            </form>
+        </td>
+    </tr>
+    {{end}}
+    </tbody>
+</table>
+</div>
+{{else}}
+<p class="empty">Заявок поки немає.</p>
+{{end}}
+{{end}}

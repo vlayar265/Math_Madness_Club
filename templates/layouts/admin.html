@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{block "title" .}}Адмінка{{end}} · Math Madness</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Rubik:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin">
+<header class="admin-bar">
+    <a href="/admin" class="brand"><img src="/static/images/logo.svg" alt="" width="36" height="36"><span class="brand-text"><span class="brand-math">Math</span><span class="brand-mad">Madnes<sup>2</sup></span></span></a>
+    {{if .IsAdmin}}
+    <nav class="admin-nav" aria-label="Розділи адмінки">
+        <a href="/admin">Заявки</a>
+        <a href="/admin/e/classes">Заняття</a>
+        <a href="/admin/e/news">Оголошення</a>
+        <a href="/admin/e/events">Події</a>
+        <a href="/admin/e/teachers">Люди</a>
+        <a href="/admin/e/achievements">Досягнення</a>
+        <a href="/">На сайт</a>
+        <form method="post" action="/admin/logout" class="inline-form">
+            <input type="hidden" name="csrf" value="{{.CSRF}}">
+            <button type="submit" class="link-button">Вийти</button>
+        </form>
+    </nav>
+    {{end}}
+</header>
+<main class="admin-main">
+{{template "content" .}}
+</main>
+</body>
+</html>

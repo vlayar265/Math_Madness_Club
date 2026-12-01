@@ -1,0 +1,47 @@
+{{define "title"}}Про клуб · Math Madness{{end}}
+{{define "content"}}
+<section class="page-head">
+    <h1>Про клуб</h1>
+    <p class="lead">Math Madness — простір, де діти розвивають математичне мислення, знаходять однодумців і вчаться розв’язувати задачі без очевидних відповідей.</p>
+</section>
+
+<section class="section prose-block">
+    <h2>Як ми навчаємося</h2>
+    <p>Заняття проходять у Львові за адресою вул. Наукова, 7Г, а також онлайн для тих, хто живе в іншому місті чи країні. У клубі вчимося математики, програмування, науки та читання.</p>
+    <p>На сайті можна переглянути актуальний розклад, прочитати оголошення, дізнатися про події та записатися на заняття.</p>
+</section>
+
+<section class="section">
+    <h2>Наші вчителі</h2>
+    {{if .Teachers}}
+    <div class="people-grid">
+        {{range .Teachers}}
+        <article class="person">
+            <h3>{{.Name}}</h3>
+            {{if .Role}}<p class="person-role">{{.Role}}</p>{{end}}
+            {{if .Bio}}<p>{{.Bio}}</p>{{end}}
+        </article>
+        {{end}}
+    </div>
+    {{else}}
+    <p class="empty">Скоро розповімо про наших вчителів.</p>
+    {{end}}
+</section>
+
+<section class="section section-tint">
+    <h2>Випускники</h2>
+    {{if .Graduates}}
+    <div class="people-grid">
+        {{range .Graduates}}
+        <article class="person">
+            <h3>{{.Name}}</h3>
+            {{if .Role}}<p class="person-role">{{.Role}}</p>{{end}}
+            {{if .Bio}}<p>{{.Bio}}</p>{{end}}
+        </article>
+        {{end}}
+    </div>
+    {{else}}
+    <p class="empty">Історії випускників з’являться тут.</p>
+    {{end}}
+</section>
+{{end}}

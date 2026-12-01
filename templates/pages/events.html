@@ -1,0 +1,36 @@
+{{define "title"}}Події · Math Madness{{end}}
+{{define "content"}}
+<section class="page-head">
+    <h1>Події</h1>
+    <p class="lead">Турніри, змагання та спільні дослідження.</p>
+</section>
+<section class="section narrow">
+    <h2>Найближчі</h2>
+    {{range .Upcoming}}
+    <article class="event-card">
+        <div class="date-chip"><strong>{{day .StartsAt}}</strong><span>{{monthShort .StartsAt}}</span></div>
+        <div>
+            <h3>{{.Title}}</h3>
+            <p class="muted">{{ukDate .StartsAt}}{{if .Location}} · {{.Location}}{{end}}</p>
+            {{if .Description}}<p>{{.Description}}</p>{{end}}
+            {{if .Link}}<p><a class="text-link" href="{{.Link}}" rel="noopener">Детальніше</a></p>{{end}}
+        </div>
+    </article>
+    {{else}}
+    <p class="empty">Найближчі події ще плануємо. Заходьте згодом.</p>
+    {{end}}
+
+    {{if .Past}}
+    <h2 class="past-title">Минулі</h2>
+    {{range .Past}}
+    <article class="event-card is-past">
+        <div class="date-chip"><strong>{{day .StartsAt}}</strong><span>{{monthShort .StartsAt}}</span></div>
+        <div>
+            <h3>{{.Title}}</h3>
+            <p class="muted">{{ukDate .StartsAt}}{{if .Location}} · {{.Location}}{{end}}</p>
+        </div>
+    </article>
+    {{end}}
+    {{end}}
+</section>
+{{end}}

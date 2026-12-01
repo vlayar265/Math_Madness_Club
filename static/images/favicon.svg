@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Math Madness">
+  <rect x="4" y="4" width="56" height="56" rx="4" fill="#fff" stroke="#F7B500" stroke-width="5"/>
+  <path d="M13 33 L20 30 L28 49 L41 14 H53" fill="none" stroke="#0A9A48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 46 Q41 54 49 46" fill="none" stroke="#EF3340" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
