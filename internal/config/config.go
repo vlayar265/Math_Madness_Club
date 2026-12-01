@@ -32,7 +32,8 @@ func Load() Config {
 		SessionSecret: os.Getenv("SESSION_SECRET"),
 		// Render sets RENDER=true and serves everything over HTTPS.
 		CookieSecure: env("COOKIE_SECURE", "") == "true" || os.Getenv("RENDER") == "true",
-		ContactEmail: env("CONTACT_EMAIL", ""),
+		ContactEmail: env("CONTACT_EMAIL", "lvivska.malecha@gmail.com"),
+		ContactPhone: env("CONTACT_PHONE", "+380 50 431 1777"),
 		TelegramURL:  env("TELEGRAM_URL", ""),
 		InstagramURL: env("INSTAGRAM_URL", ""),
 	}

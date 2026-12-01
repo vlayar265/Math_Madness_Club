@@ -51,6 +51,15 @@ func parseDate(s string) (time.Time, bool) {
 func funcMap() template.FuncMap {
 	return template.FuncMap{
 		"address": func() string { return ClubAddress },
+		"tel": func(s string) template.URL {
+			var b strings.Builder
+			for _, r := range s {
+				if r == '+' || (r >= '0' && r <= '9') {
+					b.WriteRune(r)
+				}
+			}
+			return template.URL("tel:" + b.String())
+		},
 		// where a class happens: the club address or online
 		"place": func(format string) string {
 			if format == "online" {

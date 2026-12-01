@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{block "title" .}}Math Madness Club — клуб мислителів{{end}}</title>
+    <title>{{block "title" .}}Math Madness Club — клуб розумників{{end}}</title>
     <meta name="description" content="{{block "desc" .}}Клуб математики, програмування, науки та читання для дітей. Заняття у Львові на вул. Наукова, 7Г та онлайн.{{end}}">
     <meta name="theme-color" content="#F7B500">
     <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Rubik:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Mulish:wght@800;900&family=Rubik:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
 
 <header class="site-header">
     <a href="/" class="brand" aria-label="Math Madness — на головну">
-        <img src="/static/images/logo.svg" alt="" width="44" height="44">
+        <img src="/static/images/logo.svg" alt="" width="40" height="47">
         <span class="brand-text"><span class="brand-math">Math</span><span class="brand-mad">Madnes<sup>2</sup></span></span>
     </a>
 
@@ -49,10 +49,11 @@
         </div>
         <div>
             <p class="footer-title">Зв’язок</p>
+            {{if .Cfg.ContactPhone}}<p><a href="{{tel .Cfg.ContactPhone}}">{{.Cfg.ContactPhone}}</a></p>{{end}}
             {{if .Cfg.ContactEmail}}<p><a href="mailto:{{.Cfg.ContactEmail}}">{{.Cfg.ContactEmail}}</a></p>{{end}}
             {{if .Cfg.TelegramURL}}<p><a href="{{.Cfg.TelegramURL}}" rel="noopener">Telegram</a></p>{{end}}
             {{if .Cfg.InstagramURL}}<p><a href="{{.Cfg.InstagramURL}}" rel="noopener">Instagram</a></p>{{end}}
-            {{if not (or .Cfg.ContactEmail .Cfg.TelegramURL .Cfg.InstagramURL)}}<p><a href="/register">Залиште заявку, і ми зателефонуємо</a></p>{{end}}
+            {{if not (or .Cfg.ContactPhone .Cfg.ContactEmail .Cfg.TelegramURL .Cfg.InstagramURL)}}<p><a href="/register">Залиште заявку, і ми зателефонуємо</a></p>{{end}}
         </div>
         <div>
             <p class="footer-title">Сайт</p>

@@ -47,7 +47,7 @@ p { margin: 0 0 1em; }
     border-bottom: 1px solid var(--line); z-index: 20;
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand-text { display: flex; flex-direction: column; line-height: 1; font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; font-family: "Mulish", var(--font-head); font-weight: 900; font-size: 1.3rem; }
 .brand-math { color: var(--red); }
 .brand-mad { color: var(--green); }
 .brand-mad sup { font-size: .6em; position: relative; top: -.1em; }
