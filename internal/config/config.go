@@ -13,6 +13,7 @@ type Config struct {
 	CookieSecure  bool
 
 	ContactEmail string
+	ContactPhone string
 	TelegramURL  string
 	InstagramURL string
 }
